@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Genie: Double the Fun — Playable Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <button class="icon-btn" id="btnSearch" aria-label="Explore"><span class="icon">🔍</span></button>
+      <div class="topbar-right">
+        <button class="icon-btn" id="btnTextMode" aria-label="Text Mode (Coming Soon)"><span class="icon">💬</span></button>
+        <button class="icon-btn" id="btnProfile" aria-label="Profile"><span class="icon">🙂</span></button>
+      </div>
+    </header>
+
+    <main class="screen-wrap">
+      <section id="screen-voice" class="screen active" aria-labelledby="titleVoice">
+        <div class="hero">
+          <div class="orb" aria-hidden="true"></div>
+          <h1 id="titleVoice" class="title">Genie (Demo)</h1>
+          <p class="subtitle">Voice Mode • Hold the button to speak 🎙️</p>
+        </div>
+
+        <div class="chat">
+          <div class="msg genie">
+            <div class="avatar" aria-hidden="true">🧞‍♂️</div>
+            <div class="bubble">
+              <div class="bubble-title">Genie</div>
+              <div id="voiceGenieText" class="bubble-text">
+                Hey! 👋 I’m Genie. Do you want to go on an adventure, or learn something cool today?
+              </div>
+            </div>
+          </div>
+
+          <div class="msg user">
+            <div class="bubble user-bubble">
+              <div class="bubble-title">You said</div>
+              <div id="voiceUserText" class="bubble-text muted">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="suggestions" aria-label="Suggested replies">
+          <button class="pill" id="sug1">Play a game 🎮</button>
+          <button class="pill" id="sug2">Learn something 🧠</button>
+        </div>
+
+        <div class="voice-controls">
+          <button id="holdToTalk" class="hold-btn" aria-label="Hold to talk"><span class="sparkle">✨</span> Hold to talk</button>
+          <div class="hint" id="micHint">Tip: Press and hold. Release to send.</div>
+          <div class="hint small" id="supportHint"></div>
+          <button id="goToGames" class="primary">Go to Games ✨</button>
+        </div>
+      </section>
+
+      <section id="screen-games" class="screen" aria-labelledby="titleGames">
+        <div class="panel">
+          <div class="daily">
+            <div class="daily-badge">DAILY ADVENTURE</div>
+            <div class="daily-title">Encyclopedia Absurdica</div>
+            <div class="daily-desc">
+              Make up a new word and Genie will give you the definition.
+              What’s a <b>Fizzlefuzz</b> or a <b>Whooptywhoop</b>? Find out!
+            </div>
+            <button class="arrow-btn" id="openDaily" aria-label="Open Daily Adventure">➡️</button>
+          </div>
+
+          <h2 id="titleGames" class="section-title">Adventures</h2>
+          <div class="tabs" role="tablist" aria-label="Adventure categories">
+            <button class="tab active" data-tab="All">All</button>
+            <button class="tab" data-tab="Pictures">Pictures</button>
+            <button class="tab" data-tab="Games">Games</button>
+            <button class="tab" data-tab="Learning">Learning</button>
+            <button class="tab" data-tab="Coming soon!">Coming soon!</button>
+          </div>
+
+          <div class="cards" id="gameCards"></div>
+
+          <div class="footer-actions">
+            <button class="secondary" id="backToVoice">⬅️ Back to Voice</button>
+          </div>
+
+          <div class="note">
+            In this demo, you can play <b>2 message games</b> and see <b>3 previews</b>.
+            Encyclopedia Absurdica is limited to <b>5 messages</b>. This is the only area where you can play without voice.
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-gameplay" class="screen" aria-labelledby="titleGameplay">
+        <div class="game-banner" id="gameBanner">
+          <div class="banner-title" id="titleGameplay">Game</div>
+        </div>
+
+        <div class="chat chat-scroll" id="gameChat" aria-label="Game chat"></div>
+        <div class="quick-replies" id="quickReplies" aria-label="Quick replies"></div>
+
+        <div class="composer">
+          <input id="composerInput" type="text" placeholder="Type a message…" autocomplete="off" />
+          <button id="sendBtn" class="send-btn" aria-label="Send">⬆️</button>
+        </div>
+
+        <div class="footer-actions">
+          <button class="secondary" id="backToGames">⬅️ Back to Games</button>
+        </div>
+      </section>
+
+      <section id="screen-end" class="screen" aria-labelledby="titleEnd">
+        <div class="endcard">
+          <div class="storybook" id="titleEnd">End of Demo</div>
+          <button id="replayDemo" class="primary big">Replay Demo</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-title" id="modalTitle">Text Mode</div>
+        <div class="modal-body" id="modalBody">This is Text Mode: coming soon in the full version, not the demo!</div>
+        <div class="modal-actions"><button id="closeModal" class="primary">OK</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
